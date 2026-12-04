@@ -259,6 +259,8 @@
   .store-top{display:flex; justify-content:space-between; align-items:flex-start; gap:10px;}
   .store-name{font-family:'Oswald',sans-serif; font-weight:600; font-size:16px; text-transform:uppercase; line-height:1.2;}
   .store-district{font-size:12px; color:var(--ink-soft); margin-top:2px;}
+  .promo-flag{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.02em;color:var(--fmc);background:var(--fmc-soft);border:1px solid var(--fmc);border-radius:999px;padding:3px 10px;margin-top:8px;}
+  .cal-tags .promo-flag{margin-top:0;font-size:10px;padding:2px 8px;}
   .cat-tag{
     font-family:'JetBrains Mono',monospace;
     font-size:10px; font-weight:700; letter-spacing:.04em;
@@ -1474,6 +1476,9 @@ function rankBadge(r, mes){
   return `<span class="rank-badge off">#${r._rank} de ${r._bucketSize}</span>`;
 }
 
+// Promo LS Caps 10s (Oxxo, diciembre): tiendas participantes por código TT Audit
+const PROMO_LS10 = new Set([392702, 392710, 392713, 392730, 392765, 392766, 392774, 392835, 392852, 392855, 392867, 392894, 392903, 392907, 392926, 392953, 392994, 393005, 393015, 393017, 393019, 393046, 393054, 393124, 393129, 393132, 393180, 393198, 393211, 393287, 393296, 399820, 408019, 421965, 421966, 421967, 423035, 430563, 431261, 437019, 438369, 439147, 454566, 470850, 470851, 475620, 486329, 486330, 488510, 488556, 488736, 488897, 492996, 493486, 493888, 497250, 497251, 497417, 497418, 497461, 497463, 497716, 497717, 505025, 505943, 505944, 506102, 506103, 506250, 510111, 510192, 510216, 594106, 594154, 600349, 601567, 601568, 601569, 616779, 618305, 618306, 625807, 626302, 626303, 626305, 626306, 626308, 626310, 626311, 626826, 626827, 626829, 626830, 633028, 633029, 633141, 636720, 636721, 636722, 636724, 636725, 636726, 636727, 637379, 637546, 637547, 637548, 637549, 637552, 637553, 637554, 637555, 637556, 637557, 637558, 637560, 637561, 637562, 637564, 637565, 637566, 637731, 637734, 637736, 637737, 640839, 643739, 643740, 647318, 647477, 647935, 651158, 651793, 651930, 651931, 652185, 653997, 660298, 660299, 660492, 679954, 680189, 680256, 680257, 680258, 680300, 680301, 680569, 682013, 682039, 682040, 682082, 682149, 682957, 683001, 687709, 687751, 688535, 689748, 689777, 689888, 689889, 689890, 689913, 690837, 691271, 691466, 691467, 691493, 691497, 691561, 691815, 696194, 697787, 702482, 702483, 702484, 702485, 702486, 702487, 702488, 702489, 702490, 702491, 702492, 702493, 702494, 702495, 706832, 709288, 709433, 709434, 709499, 709500, 709501, 709502, 710139, 710140, 710141, 710307, 710308, 710722, 710723, 710818, 710819, 710820, 710990, 710991, 710992, 710993, 711019, 711020, 711621, 714734, 714735, 715057, 715206]);
+function promoLs10Flag(codigo, mes){ return (mes === 'DICIEMBRE' && PROMO_LS10.has(codigo)) ? '<span class="promo-flag">🏷️ Participa en la Promo LS Caps 10s</span>' : ''; }
 function storeCardHtml(r, mes){
   // PM CAPS es la categoría FMC de OXXO y LS X VELO es la promo cross (color VELO)
   const CAT_CLASS = { 'PM CAPS':'fmc', 'LS X VELO':'velo', 'PLAN VENTA CERO':'velo', 'PROMO LS + CAFÉ':'fmc' };
@@ -1487,6 +1492,7 @@ function storeCardHtml(r, mes){
       </div>
       <span class="cat-tag ${ck}">${r.categoria}</span>
     </div>
+    ${promoLs10Flag(r.codigo, mes)}
     <div class="progress-row">
       <div class="progress-nums"><span>Avance: <b>${fmtNum(r.avance)}</b> / ${fmtNum(r.cuota)}</span><span><b>${pct}%</b></span></div>
       <div class="bar-track"><div class="bar-fill ${ck}" style="width:${Math.min(100,pct)}%"></div></div>
@@ -1772,7 +1778,7 @@ function calCard(s){
   }).join('');
   return `<article class="cal-store">
     <div><div class="cal-sname">${anEsc(s.cadena)} - ${anEsc(s.tienda)}</div><div class="cal-sloc">${anEsc(s.distrito||'')}${anEsc(provinciaTxt)}</div></div>
-    <div class="cal-tags"><span class="chain-dot ${s.cadena.toLowerCase()}">${anEsc(s.cadena)}</span><span class="fchip ${s.f}">${CAL_FLABEL[s.f]}</span></div>
+    <div class="cal-tags"><span class="chain-dot ${s.cadena.toLowerCase()}">${anEsc(s.cadena)}</span><span class="fchip ${s.f}">${CAL_FLABEL[s.f]}</span>${promoLs10Flag(s.codigo, CAL_MES).replace('Participa en la ','')}</div>
     ${chips ? `<div><div class="cal-sec">Materiales a implementar</div><div class="mat-chip-row">${chips}</div></div>` : ''}
     ${cx ? `<div><div class="cal-sec">Conectados ${MES_META[CAL_MES].label}</div>${cx}</div>` : ''}
   </article>`;
@@ -2203,7 +2209,7 @@ function prCalCard(s){
   }
   return `<article class="cal-store">
     <div><div class="cal-sname">${anEsc(s.cadena)} - ${anEsc(s.tienda)}</div><div class="cal-sloc">${anEsc(s.distrito||'')}</div></div>
-    <div class="cal-tags"><span class="chain-dot ${s.cadena.toLowerCase()}">${anEsc(s.cadena)}</span><span class="fchip ${s.f}">${CAL_FLABEL[s.f]}</span></div>
+    <div class="cal-tags"><span class="chain-dot ${s.cadena.toLowerCase()}">${anEsc(s.cadena)}</span><span class="fchip ${s.f}">${CAL_FLABEL[s.f]}</span>${promoLs10Flag(s.codigo, CAL_MES).replace('Participa en la ','')}</div>
     ${blocks}
   </article>`;
 }
