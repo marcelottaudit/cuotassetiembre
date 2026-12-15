@@ -260,6 +260,7 @@
   .store-name{font-family:'Oswald',sans-serif; font-weight:600; font-size:16px; text-transform:uppercase; line-height:1.2;}
   .store-district{font-size:12px; color:var(--ink-soft); margin-top:2px;}
   .promo-flag{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.02em;color:var(--fmc);background:var(--fmc-soft);border:1px solid var(--fmc);border-radius:999px;padding:3px 10px;margin-top:8px;}
+  .promo-flag.tt{color:var(--velo);background:var(--velo-soft);border-color:var(--velo);}
   .cal-tags .promo-flag{margin-top:0;font-size:10px;padding:2px 8px;}
   .cat-tag{
     font-family:'JetBrains Mono',monospace;
@@ -1480,7 +1481,15 @@ function rankBadge(r, mes){
 
 // Promo LS Caps 10s + encendedor (Oxxo, diciembre): 50 tiendas participantes por código TT Audit
 const PROMO_LS10 = new Set([392713, 392730, 392765, 392835, 392894, 393015, 393054, 488510, 492996, 493888, 497251, 497417, 505025, 506102, 510216, 594106, 600349, 601569, 626305, 626830, 633029, 636722, 636725, 637549, 637555, 637561, 637734, 640839, 643739, 643740, 651158, 680189, 680257, 680300, 680301, 680569, 689889, 690837, 691815, 702482, 702483, 702489, 702494, 702495, 710140, 710307, 710722, 710723, 710819, 715057]);
-function promoLs10Flag(codigo, mes){ return (mes === 'DICIEMBRE' && PROMO_LS10.has(codigo)) ? '<span class="promo-flag">🏷️ Participa en la Promo LS Caps 10s + encendedor</span>' : ''; }
+// Table Tent LS10 + Encendedor Braza (Tambo, diciembre): 80 tiendas participantes por código TT Audit
+const PROMO_TT_TAMBO = new Set([392694, 392696, 392734, 392792, 392794, 392837, 392840, 392843, 392848, 392849, 392859, 392888, 392889, 392890, 392983, 392984, 392998, 393035, 393041, 393045, 393096, 393103, 393105, 393106, 393107, 393109, 393119, 393141, 393168, 393169, 393177, 393178, 393185, 393205, 393217, 393226, 393273, 393318, 469577, 488417, 495498, 498403, 499773, 501270, 505877, 506104, 594105, 617256, 623583, 626858, 637504, 651951, 652277, 660576, 666314, 680104, 680546, 681769, 682038, 682282, 683294, 687505, 689398, 690726, 691349, 691464, 691495, 691808, 701779, 702521, 706209, 706252, 706776, 707736, 707929, 707941, 709653, 710267, 710751, 712638]);
+function promoLs10Flag(codigo, mes){
+  if(mes !== 'DICIEMBRE') return '';
+  let h = '';
+  if(PROMO_LS10.has(codigo)) h += '<span class="promo-flag">🏷️ Participa en la Promo LS Caps 10s + encendedor</span>';
+  if(PROMO_TT_TAMBO.has(codigo)) h += '<span class="promo-flag tt">🪧 Table Tent LS10 + Encendedor Braza</span>';
+  return h;
+}
 function storeCardHtml(r, mes){
   // PM CAPS es la categoría FMC de OXXO y LS X VELO es la promo cross (color VELO)
   const CAT_CLASS = { 'PM CAPS':'fmc', 'LS X VELO':'velo', 'PLAN VENTA CERO':'velo', 'PROMO LS + CAFÉ':'fmc' };
